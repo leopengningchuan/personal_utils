@@ -238,3 +238,48 @@ Total:         +<新增> / -<删除>
 读取 GitHub repository、Issue、Pull Request、review、comment、check 或其他 GitHub 元数据时，始终优先使用本机已认证的 GitHub CLI（`gh`），不要使用 GitHub integration、connector 或网页搜索。Issue 使用 `gh issue view`，Pull Request 使用 `gh pr view`，需要更详细的数据时使用只读的 `gh api`。读取本地代码、commit、branch 和 diff 时，使用 `rg` 与 `git` CLI。
 
 如果 `gh` 因登录失效、权限不足、网络问题或资源不存在而失败，必须报告实际错误并停止，不要自动改用 GitHub integration。只有在用户明确要求时，才能使用其他读取方式。此规则仅授权读取；任何创建、修改、评论、Resolve、Merge 或其他 GitHub 写入操作仍必须获得用户的明确授权。
+
+# GitHub Issue
+
+## 10. 起草 Issue
+
+收到“写 Issue”“生成 Issue”或“准备 Issue”的请求时，只在聊天中提供草稿。发布 Issue 属于 GitHub 写入，按第 9 节执行。
+
+### 起草流程
+
+1. 根据用户提供的背景，以及相关代码、文档和已有 Issue，确认要解决的问题、当前行为和改动范围。涉及 GitHub 信息读取时，按第 9 节执行。
+2. 区分已验证的现状、拟议方案和待确认的决定。只写实际完成的验证；仅阅读代码时，不要声称已通过浏览器验收或复现。
+3. 如有父 Issue、相关 Issue / PR 或设计文档，在对应段落引用。跨页面或跨流程的差异可用表格对照；简单 Issue 不必使用表格。
+4. 将验收标准写成可独立核对的 Markdown 复选项，按实际范围覆盖正常流程、关键边界和回归行为。明确排除项，不把后续工作混入本次验收。
+
+### Issue 格式
+
+- 标题使用一行简短、具体的英文，说明问题或期望的改动。仅在目标仓库有相应约定时使用形如 `[Project]` 的前缀。
+- 正文默认使用英文，除非用户明确要求使用其他语言。分别用代码块提供标题和正文，方便直接复制。
+- 正文参考以下结构；与本次 Issue 无关的细节不必添加。
+
+```markdown
+## What
+
+<Describe the requested change and its scope.>
+
+## Why
+
+<Explain the problem or user impact.>
+
+## Current state
+
+<Describe the observed behavior and the evidence. For bugs, include reproduction steps and actual versus expected behavior when known.>
+
+## Proposed approach
+
+<Describe the proposed direction, constraints, and any decisions still open.>
+
+## Acceptance criteria
+
+- [ ] <State a specific, verifiable outcome.>
+
+## Out of scope
+
+- <Identify work that is explicitly excluded or deferred.>
+```
